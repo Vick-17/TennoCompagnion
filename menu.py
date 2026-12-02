@@ -37,21 +37,18 @@ def fonderie_test():
     def is_buildable(weapon_name):
         if weapon_name in shemas:
             weapon_bp = shemas.get(weapon_name, {})
-            resources_needed = weapon_bp.keys() & ressourses.keys()
-            for cle in resources_needed:
-                resourse_availble = ressourses.get(cle)
-                for cle in weapon_bp:
-                    resources_nbr_need = weapon_bp.get(cle)
-                    if resourse_availble >= resources_nbr_need:
-                        print("craft")
-                    else:
-                        print("pas craft")
+            for cle in weapon_bp:
+                if ressourses.get(cle, 0) >= weapon_bp.get(cle, 0):
+                    continue
+                else:
+                    break
+                    return False
 
     def show_ressourc():
         for ressourses_name, infos in ressourses.items():
             print(ressourses_name, infos)
 
-    is_buildable("Boltor prime")
+    print(is_buildable("Boltor prime"))
 
 
 fonderie_test()

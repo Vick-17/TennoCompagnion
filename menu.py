@@ -24,6 +24,8 @@ def fonderie_test():
         },
     }
 
+    weapon = input("Renseingner l'arme a craft")
+
     def fonderie():
 
         while True:
@@ -41,14 +43,22 @@ def fonderie_test():
                 if ressourses.get(cle, 0) >= weapon_bp.get(cle, 0):
                     continue
                 else:
-                    break
                     return False
+            return True
+        return print("shemas non posseder")
+
+    def build_weapon():
+        if is_buildable(weapon) == True:
+            weapon_bp = shemas.get(weapon, {})
+            for cle, nbr_ressources in ressourses.items():
+                ressourses[cle] = nbr_ressources - weapon_bp.get(cle, 0)
+            return ressourses
 
     def show_ressourc():
         for ressourses_name, infos in ressourses.items():
             print(ressourses_name, infos)
 
-    print(is_buildable("Boltor prime"))
+    build_weapon()
 
 
 fonderie_test()
